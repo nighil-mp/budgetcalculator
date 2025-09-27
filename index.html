@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Wallet - Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .rou {
+      margin-left: 50px;
+      margin-top: 20px;
+    }
+    .container-box {
+      margin-top: 100px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+  </style>
+</head>
+<body style="background-color: rgb(209, 243, 243);">
+  <div class="container">
+    <h1 class="text-center">Smart Wallet</h1>
+    <div class="row justify-content-center align-items-center">
+    
+      <div class="col-md-4">
+        <div class="container-box mx-auto">
+          <h2 class="text-center mb-3">Login</h2>
+          <hr style="color: blueviolet;" />
+
+          <input id="username" type="text" placeholder="User ID" class="form-control rou w-75" />
+          
+          <input id="password" type="password" placeholder="Enter password" class="form-control rou w-75" />
+          
+          <div class="text-center mt-4">
+            <button class="btn btn-outline-primary w-50" onclick="login()">Login</button>
+          </div>
+          <p style="color: blue; margin-top: 30px; margin-left: 60px;">Don't have an account?<a href="./register.html">Register</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let username = document.getElementById("username").value
+      let password = document.getElementById("password").value
+
+      if (!username || !password) {
+
+        alert("Requried All Fields");
+        return;
+      }
+
+      if (localStorage.getItem(username)) {
+        let user = JSON.parse(localStorage.getItem(username))
+      
+      if (password === user.password){
+        localStorage.setItem("string",JSON.stringify(user))
+        alert("login successfully")
+      }
+      else{
+        alert("Invalid email or password.");
+        document.getElementById("password").value = "";
+
+      }
+    }else{
+      alert("user not exist ,please register")
+    }
+    }
+  </script>
+</body>
+</html>
